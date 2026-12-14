@@ -1,0 +1,13 @@
+Deltaplan 1.7.6 — Godot 4.8
+
+A maintenance release: the game moves to the new engine version, Godot 4.8. Flying, wind and controls are the same as in 1.7.5.
+
+Engine:
+- Godot 4.7.2 -> 4.8 for Linux and Windows
+- The full test run on 4.8 matches 4.7.2, except two tests adjusted to the new version
+- The Rust wind library now loads engine functions lazily (Godot 4.8 removed one editor method)
+
+Known issues:
+- Godot 4.8 adds a fullscreen toggle on Alt+Enter; not checked in the game
+- The Windows build is built, but only the Linux build was run
+- No macOS build: the Rust wind library does not build for macOS yet, Mac stays on 1.6.1
