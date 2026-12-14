@@ -290,7 +290,8 @@ func test_nearby_list() -> void:
 	var down := InputEventAction.new()
 	down.action = "ui_down"
 	down.pressed = true
-	list.get_viewport().push_input(down)
+	Input.parse_input_event(down)  # 4.8: ItemList листает только по событию, прошедшему через Input
+	Input.flush_buffered_events()
 	await _frames()
 	check(
 		list.get_selected_items() == PackedInt32Array([1]),
@@ -307,7 +308,8 @@ func test_nearby_list() -> void:
 	var up := InputEventAction.new()
 	up.action = "ui_up"
 	up.pressed = true
-	list.get_viewport().push_input(up)
+	Input.parse_input_event(up)
+	Input.flush_buffered_events()
 	await _frames()
 	check(list.get_selected_items() == PackedInt32Array([0]), "стрелка вверх — первая строка")
 	list.get_viewport().push_input(accept)

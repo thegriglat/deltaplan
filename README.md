@@ -47,7 +47,7 @@ section of the site.
 
 ## Running from source
 
-You need [Godot 4.7.2](https://godotengine.org/) (standard build, not .NET).
+You need [Godot 4.8](https://godotengine.org/) (standard build, not .NET).
 
 ```bash
 git clone https://github.com/thegriglat/deltaplan.git

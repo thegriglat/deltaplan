@@ -47,7 +47,7 @@ type-test data. Open source, built with Godot 4. The game and docs are in Russia
 
 ## Запуск из исходников
 
-Нужен [Godot 4.7.2](https://godotengine.org/) (стандартная сборка, не .NET).
+Нужен [Godot 4.8](https://godotengine.org/) (стандартная сборка, не .NET).
 
 ```bash
 git clone https://github.com/thegriglat/deltaplan.git

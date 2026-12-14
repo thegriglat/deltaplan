@@ -9,7 +9,7 @@ related: ["docs/guide/game.md", "docs/guide/models.md", "docs/guide/net-protocol
 ---
 # Архитектура
 
-Godot 4.7.2 (`godot` в PATH), GDScript, рендер Forward+ (`project.godot`). Цели: Windows, Linux, macOS.
+Godot 4.8 (`godot` в PATH), GDScript, рендер Forward+ (`project.godot`). Цели: Windows, Linux, macOS.
 
 ## Общие правила
 - **Все числа — в `configs/*.json`** (NFR-7). В коде только физические константы (g) и переводы единиц (`Units`).

@@ -184,8 +184,17 @@ def beside_exe(root, name, mode):
     return out
 
 
+def godot_version():
+    """«4.8.stable» из `godot --version` (4.8.stable.official.<хеш>) — имя каталога шаблонов."""
+    try:
+        v = subprocess.run(["godot", "--version"], capture_output=True, text=True).stdout.strip()
+    except OSError:
+        return ""
+    return ".".join(v.split(".")[:-2])
+
+
 def engine_size(name, mode):
-    tdir = os.path.expanduser("~/.local/share/godot/export_templates/4.7.2.stable")
+    tdir = os.path.expanduser("~/.local/share/godot/export_templates/" + godot_version())
     f = {"Linux": "linux_%s.x86_64", "Windows": "windows_%s_x86_64.exe", "macOS": "macos.zip"}[name]
     p = os.path.join(tdir, f % mode if "%s" in f else f)
     return os.path.getsize(p) if os.path.isfile(p) else 0
@@ -358,7 +367,7 @@ def inventory(root, name, mode, assets_rows):
         items.append(it)
     eng = make_item("engine", "engine", engine_size(name, mode), "engine", matcher)
     if eng["assets_md"] is None:
-        eng["note"] = "шаблон экспорта Godot 4.7.2 (MIT + сторонние компоненты, COPYRIGHT.txt)"
+        eng["note"] = "шаблон экспорта Godot %s (MIT + сторонние компоненты, COPYRIGHT.txt)" % godot_version().removesuffix(".stable")
     items.append(eng)
     # инвариант SA-К1: путь встречается один раз
     seen = {}
